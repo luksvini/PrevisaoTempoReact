@@ -35,7 +35,7 @@ const WeatherInformations5Days = ({weather5Days}) => {
         {next5DaysForecast.map(forecast =>(
           <div key={forecast.dt} className='weather-items'>
             <p className='forecast-day'>{convertDate(forecast)}</p>
-            <img  src={`http://openweathermap.org/img/wn/${forecast.weather[0].icon}.png`}/>
+            <img  src={`https://openweathermap.org/img/wn/${forecast.weather[0].icon}.png`}/>
             <p>{forecast.weather[0].description}</p>
             <p>{Math.round(forecast.main.temp_min)}ºC min / {Math.round(forecast.main.temp_max)}ºC máx</p>
           </div>

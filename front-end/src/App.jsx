@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import axios from 'axios'
+import { fetchWeather, fetchWeather5Days } from '../api/api'
 import './App.css'
 import WeatherInformations from './components/WeatherInformations/WeatherInformations'
 import WeatherInformations5Days from './components/WeatherInformations5Days/WeatherInformations5Days'
@@ -13,36 +13,36 @@ function App() {
   const inputRef = useRef()
 
   async function searchCity(){
-    const city = inputRef.current.value
+    const city = inputRef.current.value.trim()
     if (!city){
       setError("Por favor, digite o nome de uma cidade")
       return
     }
 
-    
     setLoading(true);
     setError(null);
 
     try {
-      const URL = "https://previsaotemporeact.onrender.com/api"
-      const response = await axios.get(`${URL}/clima?cidade=${city}`)
-      setWeather(response.data)
-
-      const forecastResponse = await axios.get(`${URL}/clima5dias?cidade=${city}`);
-      setWeather5Days(forecastResponse.data);
-      }catch (error){
-        setError("Erro ao buscar dados. Verifique o nome da cidade.");
-        console.error(error);
-
-      } finally{
-        setLoading(false);
+      // As duas consultas são independentes, então rodam ao mesmo tempo
+      const [clima, previsao] = await Promise.all([
+        fetchWeather(city),
+        fetchWeather5Days(city),
+      ])
+      setWeather(clima.data)
+      setWeather5Days(previsao.data)
+    } catch (error) {
+      setWeather(null)
+      setWeather5Days(null)
+      if (error.response?.status === 404) {
+        setError("Cidade não encontrada. Verifique o nome e tente novamente.")
+      } else {
+        setError("Não foi possível buscar os dados agora. Tente novamente em instantes.")
       }
-
-      
- 
-}
-
-
+      console.error(error)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className='container'>

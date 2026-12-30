@@ -63,7 +63,7 @@ const WeatherInformations = ({weather}) => {
         <article className='weather-info'>
         {icon && (
           <img
-            src={`http://openweathermap.org/img/wn/${icon}.png`}
+            src={`https://openweathermap.org/img/wn/${icon}.png`}
             alt="Ícone do clima"
           />
         )}
