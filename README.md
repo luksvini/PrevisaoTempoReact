@@ -17,6 +17,16 @@ Este projeto é uma aplicação web que permite aos usuários consultar a previs
 - **API**: OpenWeatherMap API 🌦️
 - **Outras bibliotecas**: Axios (para requisições HTTP), i18n-iso-countries (para tradução de países) 🌐
 
+## Como executar localmente ▶️
+
+1. Crie uma chave gratuita em [openweathermap.org](https://openweathermap.org/api).
+2. Em `back-end/`, copie `.env.example` para `.env` e preencha `API_KEY`.
+3. Instale e inicie o back-end: `cd back-end && npm install && npm start` (porta 5000).
+4. Em outro terminal, inicie o front-end: `cd front-end && npm install && npm run dev`.
+5. Acesse o endereço mostrado pelo Vite (o `/api` é encaminhado ao back-end).
+
+A chave da API fica só no servidor. O front-end chama `/api/clima` e `/api/clima5dias`, e o Express consulta o OpenWeatherMap.
+
 ## Capturas de Tela 📸
 
 ### Tela Inicial
